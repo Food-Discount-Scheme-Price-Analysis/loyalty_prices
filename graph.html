@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supermarket Price Tracker</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: white;
+      padding: 28px 40px 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      opacity: 0.72;
+    }
+
+    .supermarket-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sup-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 4px 12px 4px 8px;
+    }
+
+    .sup-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .controls {
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 18px 40px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748b;
+    }
+
+    select {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      color: #1a1a2e;
+      background: white;
+      cursor: pointer;
+      min-width: 280px;
+      transition: border-color 0.2s;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #0f3460;
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      border: 1.5px solid #e2e8f0;
+      background: white;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      color: #64748b;
+    }
+
+    .toggle-btn.active {
+      background: #0f3460;
+      border-color: #0f3460;
+      color: white;
+    }
+
+    .main {
+      padding: 32px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      padding: 28px 24px 16px;
+      margin-bottom: 28px;
+    }
+
+    .chart-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .chart-subtitle {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+
+    .data-range, .notes {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-left: 4px solid #0f3460;
+    }
+
+    .stat-card.best { border-left-color: #16a34a; }
+    .stat-card.worst { border-left-color: #dc2626; }
+    .stat-card.loyalty { border-left-color: #7c3aed; }
+    .stat-card.spread { border-left-color: #ea580c; }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #1a1a2e;
+    }
+
+    .stat-detail {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    #overview-chart { height: 420px; }
+    #detail-chart  { height: 380px; }
+    #loyalty-chart { height: 360px; }
+    #basket-chart  { height: 420px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      header { padding: 20px; }
+      .controls { padding: 14px 20px; }
+      .main { padding: 20px; }
+      select { min-width: 200px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 UK Supermarket Price Tracker</h1>
+  <p>Price comparison across Asda, Morrisons, Sainsbury's & Tesco</p>
+  <div class="supermarket-legend" id="sup-legend"></div>
+</header>
+
+<div class="controls">
+  <div class="control-group">
+    <label>Product</label>
+    <select id="product-select"></select>
+  </div>
+  <div class="control-group">
+    <label>Price Swaps</label>
+    <select id="swaps-select"><option value="">—</option></select>
+  </div>
+  <div class="control-group">
+    <label>Chart View</label>
+    <div class="toggle-group">
+      <button class="toggle-btn active" id="btn-price" onclick="setView('price')">Standard Price</button>
+      <button class="toggle-btn" id="btn-loyalty" onclick="setView('loyalty')">With Loyalty</button>
+      <button class="toggle-btn" id="btn-both" onclick="setView('both')">Both</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="data-range" id="data-range"></div>
+  <div class="notes" id="notes">The Competition and Markets Authority's review of loyalty pricing in the groceries sector: 
+    <a href="https://www.gov.uk/government/publications/review-of-loyalty-pricing-in-the-groceries-sector">https://www.gov.uk/government/publications/review-of-loyalty-pricing-in-the-groceries-sector</a>
+
+    <br>
+
+  Product lists from freedom of information request: <a href="https://www.whatdotheyknow.com/request/loyalty_pricing_data">https://www.whatdotheyknow.com/request/loyalty_pricing_data</a>
+
+  <br>
+
+  Some data points are missing.
+
+  <br>
+
+  Loyalty prices are only used for simple reductions, not multi-buys.
+
+  <br>
+
+  Unprocessed data: scraped_data_pruned.jsonl
+
+
+</div>
+  <div class="stats-row" id="stats-row"></div>
+  <div class="stats-row" id="stats-row-2"></div>
+
+  <div class="chart-card">
+    <div class="chart-title" id="detail-title">Price Over Time</div>
+    <div class="chart-subtitle" id="detail-subtitle"></div>
+    <div id="detail-chart"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Random Basket Prices</div>
+    <div class="chart-subtitle" id="basket-subtitle"></div>
+    <div class="toggle-group" style="margin-bottom: 14px;">
+      <button class="toggle-btn active" id="btn-basket-price" onclick="setBasketView('price')">Average Basket Price</button>
+      <button class="toggle-btn" id="btn-basket-cheapest" onclick="setBasketView('cheapest')">Cheapest Share</button>
+    </div>
+    <div class="stats-row" id="basket-stats"></div>
+    <div id="basket-chart"></div>
+  </div>
+
+</div>
+
+<script>
+
+// const RAW = 
+
+fetch("all_data.json")
+  .then(response => response.json())
+  .then(json => loaded(json));
+
+
+const sel = document.getElementById('product-select');
+const barcodeMap = {};  // barcode -> canonical short name
+const barcodeData = {}; // barcode -> array of records
+// ─── State ─────────────────────────────────────────────────────────────────────
+let currentView = 'price';
+// ─── Plotly layout helper ─────────────────────────────────────────────────────
+const baseLayout = {
+  paper_bgcolor: 'rgba(0,0,0,0)',
+  plot_bgcolor:  'rgba(0,0,0,0)',
+  font: { family: '-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif', size: 12, color: '#64748b' },
+  margin: { t: 20, r: 20, b: 50, l: 60 },
+  legend: { orientation: 'h', y: -0.25, x: 0.5, xanchor: 'center', font: { size: 11 } },
+  xaxis: { gridcolor: '#f1f5f9', linecolor: '#e2e8f0', tickfont: { size: 11 } },
+  yaxis: { gridcolor: '#f1f5f9', linecolor: '#e2e8f0', tickprefix: '£', tickfont: { size: 11 } },
+  hoverlabel: { bgcolor: '#1a1a2e', font: { color: 'white', size: 12 }, bordercolor: 'transparent' }
+};
+
+const plotConfig = { responsive: true, displayModeBar: false };
+
+function setView(v) {
+  currentView = v;
+  ['price','loyalty','both'].forEach(x => {
+    document.getElementById('btn-' + x).classList.toggle('active', x === v);
+  });
+  renderDetailChart();
+}
+
+
+// ─── Detail Chart ─────────────────────────────────────────────────────────────
+function renderDetailChart() {
+  const bc = sel.value;
+  const records = barcodeData[bc] || [];
+  const title = barcodeMap[bc] || '';
+
+  document.getElementById('detail-title').textContent = title;
+  document.getElementById('detail-subtitle').textContent = `Price history by supermarket`;
+
+  // group by supermarket
+  const bySuper = {};
+  records.forEach(r => {
+    if (!bySuper[r.supermarket]) bySuper[r.supermarket] = [];
+    bySuper[r.supermarket].push(r);
+  });
+
+  const traces = [];
+
+  Object.entries(bySuper).forEach(([sup, rows]) => {
+    // rows.sort((a, b) => a.date.localeCompare(b.date));
+    // date is formatted in a sortable way
+    rows.sort((a, b) => a.date < b.date);
+
+    const cfg = SUP_CONFIG[sup] || { color: '#999', dash: 'solid' };
+    const dates = rows.map(r => r.date + cfg.dateadd);
+
+    // if(sup == "Sainsbury's") {
+    //   console.log("sainos");
+    //   console.log(rows);
+    // }
+
+    if (currentView === 'price' || currentView === 'both') {
+      traces.push({
+        x: dates,
+        y: rows.map(r => r.price),
+        name: sup,
+        type: 'scatter',
+        mode: 'lines+markers',
+        line: { color: cfg.color, width: 1, dash: 'solid' },
+        marker: { size: 8, color: cfg.color },
+        // jitter: 1,
+        pointpos: 1,
+        hovertemplate: `<b>${sup}</b><br>%{x}<br>Standard: <b>£%{y:.2f}</b><extra></extra>`
+      });
+    }
+
+    if (currentView === 'loyalty' || currentView === 'both') {
+      const loyaltyRows = rows.filter(r => r.loyalty_price !== null);
+      if (loyaltyRows.length > 0) {
+        traces.push({
+          x: loyaltyRows.map(r => r.date + cfg.dateadd),
+          y: loyaltyRows.map(r => r.loyalty_price),
+          name: `${sup} (loyalty)`,
+          type: 'scatter',
+          mode: 'lines+markers',
+          line: { color: cfg.color, width: 2, dash: 'dot' },
+          marker: { size: 6, color: cfg.color, symbol: 'diamond' },
+          opacity: 0.75,
+          // jitter: 1,
+          pointpos: 1,
+          hovertemplate: `<b>${sup} loyalty</b><br>%{x}<br>Loyalty: <b>£%{y:.2f}</b><extra></extra>`
+        });
+      }
+    }
+  });
+
+  const layout = {
+    ...baseLayout,
+    yaxis: { ...baseLayout.yaxis, title: { text: 'Price (£)', font: { size: 12 } } },
+    xaxis: { ...baseLayout.xaxis, title: { text: 'Date', font: { size: 12 } } }
+  };
+
+  Plotly.react('detail-chart', traces, layout, plotConfig);
+  renderStats(bc, records);
+  renderStats2(bc, records);
+}
+
+// ─── Stats Row ────────────────────────────────────────────────────────────────
+function renderStats(bc, records) {
+  const lastDate = [...new Set(records.map(r => r.date))].sort().slice(-1)[0];
+  const latest = records.filter(r => r.date === lastDate);
+
+  const prices = latest.map(r => r.price);
+  const minPrice = Math.min(...prices);
+  const maxPrice = Math.max(...prices);
+
+  const bestSup  = latest.find(r => r.price === minPrice)?.supermarket;
+  const worstSup = latest.find(r => r.price === maxPrice)?.supermarket;
+
+  // today only
+  const loyaltyRows = latest.filter(r => r.loyalty_price !== null);
+  const bestLoyalty = loyaltyRows.length ? Math.min(...loyaltyRows.map(r => r.loyalty_price)) : null;
+  const bestLoySup  = loyaltyRows.length ? loyaltyRows.find(r => r.loyalty_price === bestLoyalty)?.supermarket : null;
+
+  const spread = (maxPrice - minPrice).toFixed(2);
+
+
+  document.getElementById('stats-row').innerHTML = `
+    <div class="stat-card best">
+      <div class="stat-label">Cheapest Last Price</div>
+      <div class="stat-value">£${minPrice.toFixed(2)}</div>
+      <div class="stat-detail">${bestSup}</div>
+    </div>
+    <div class="stat-card worst">
+      <div class="stat-label">Most Expensive Last Price</div>
+      <div class="stat-value">£${maxPrice.toFixed(2)}</div>
+      <div class="stat-detail">${worstSup}</div>
+    </div>
+    <div class="stat-card loyalty">
+      <div class="stat-label">Best Loyalty Price Last Price</div>
+      <div class="stat-value">${bestLoyalty !== null ? '£' + bestLoyalty.toFixed(2) : '—'}</div>
+      <div class="stat-detail">${bestLoySup || 'No loyalty deals today'}</div>
+    </div>
+    <div class="stat-card spread">
+      <div class="stat-label">Price Spread Last Price</div>
+      <div class="stat-value">£${spread}</div>
+      <div class="stat-detail">Difference between cheapest & most expensive</div>
+    </div>
+  `;
+}
+
+// ─── Stats Row 2 ────────────────────────────────────────────────────────────────
+function renderStats2(bc, records) {
+
+
+  let avgNonLoyalty = 0;
+  const allNonLoyaltyRows = records.filter(r => r.loyalty_price === null);
+  avgNonLoyalty = allNonLoyaltyRows.reduce((sum, item) => sum + item.price, 0) / allNonLoyaltyRows.length;
+  avgNonLoyalty = avgNonLoyalty.toFixed(2);
+
+  let avgLoyalty = 0;
+  const allLoyaltyRows = records.filter(r => r.loyalty_price > 0);
+  avgLoyalty = allLoyaltyRows.reduce((sum, item) => sum + item.loyalty_price, 0) / allLoyaltyRows.length;
+  avgLoyalty = avgLoyalty.toFixed(2);
+
+  console.log("allLoyaltyRows", allLoyaltyRows);
+
+  // todo: days where loyalty price was cheapest?
+
+  document.getElementById('stats-row-2').innerHTML = `
+    <div class="stat-card average-non">
+      <div class="stat-label">Average Non-Loyalty</div>
+      <div class="stat-value">£${avgNonLoyalty}</div>
+      <div class="stat-detail">Average Non-Loyalty Price</div>
+    </div>
+    <div class="stat-card average">
+      <div class="stat-label">Average Loyalty</div>
+      <div class="stat-value">£${avgLoyalty}</div>
+      <div class="stat-detail">Average Loyalty Price</div>
+    </div>
+  `;
+}
+
+
+function loaded(RAW) {
+// ─── Build supermarket legend ─────────────────────────────────────────────────
+const legend = document.getElementById('sup-legend');
+Object.entries(SUP_CONFIG).forEach(([name, cfg]) => {
+  legend.innerHTML += `<div class="sup-badge"><div class="sup-dot" style="background:${cfg.color}"></div>${name}</div>`;
+});
+
+// ─── Data date range ──────────────────────────────────────────────────────────
+// dates are YYYY-MM-DD so string sort works
+const allDates = RAW.map(r => r.date).sort();
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+document.getElementById('data-range').textContent =
+  `Data from ${fmtDate(allDates[0])} to ${fmtDate(allDates[allDates.length - 1])}`;
+
+// ─── Process data ──────────────────────────────────────────────────────────────
+
+RAW.forEach(r => {
+  const bc = r.barcode;
+  if (!barcodeData[bc]) barcodeData[bc] = [];
+  barcodeData[bc].push(r);
+
+  // asda has no brand in title
+  if (!barcodeMap[bc] && r.supermarket == "Sainsbury's") {
+    // create short name
+    let t = r.title;
+    // strip weight/volume info to shorten
+    barcodeMap[bc] = t.length > 50 ? t.slice(0, 48) + '…' : t;
+  }
+});
+
+// Sort barcodes alphabetically by title
+const sortedBarcodes = Object.keys(barcodeMap).sort((a, b) => barcodeMap[a].localeCompare(barcodeMap[b]));
+
+// ─── Populate dropdown ────────────────────────────────────────────────────────
+
+sortedBarcodes.forEach(bc => {
+  const opt = document.createElement('option');
+  opt.value = bc;
+  opt.textContent = barcodeMap[bc];
+  sel.appendChild(opt);
+});
+
+
+// ─── Price swaps dropdown ─────────────────────────────────────────────────────
+// products from strongest_price_swaps.json (generated by find_price_swaps.py)
+const swapsSel = document.getElementById('swaps-select');
+fetch("strongest_price_swaps.json")
+  .then(response => response.json())
+  .then(swaps => {
+    swaps.forEach(s => {
+      if (!barcodeData[s.barcode]) return;
+      const opt = document.createElement('option');
+      opt.value = s.barcode;
+      opt.textContent = `${barcodeMap[s.barcode] || s.title} (${s.swap_count} swaps)`;
+      swapsSel.appendChild(opt);
+    });
+  });
+
+swapsSel.addEventListener('change', () => {
+  if (!swapsSel.value) return;
+  sel.value = swapsSel.value;
+  renderDetailChart();
+});
+
+// ─── Wire up events ───────────────────────────────────────────────────────────
+sel.addEventListener('change', () => {
+  swapsSel.value = [...swapsSel.options].some(o => o.value === sel.value) ? sel.value : '';
+  renderDetailChart();
+});
+
+// ─── Init ──────────────────────────────────────────────────────────────────────
+renderDetailChart();
+
+}
+
+// ─── Basket Chart ─────────────────────────────────────────────────────────────
+// monte_carlo_baskets.json is generated by monte_carlo_baskets.py
+let basketData = null;
+let basketView = 'price';
+
+fetch("monte_carlo_baskets.json")
+  .then(response => response.json())
+  .then(json => {
+    basketData = json;
+    document.getElementById('basket-subtitle').textContent =
+      `Average over ${json.baskets.toLocaleString()} random baskets of ${json.items} products, ` +
+      `${json.standard_only ? 'standard prices' : 'loyalty price where available'}. ` +
+      `Gaps of up to ${json.max_gap} days use the last seen price; baskets with items still missing at any store are left out that day.`;
+    renderBasketStats();
+    renderBasketChart();
+  });
+
+function setBasketView(v) {
+  basketView = v;
+  ['price', 'cheapest'].forEach(x => {
+    document.getElementById('btn-basket-' + x).classList.toggle('active', x === v);
+  });
+  renderBasketChart();
+}
+
+function renderBasketStats() {
+  const mean = arr => {
+    const vals = arr.filter(v => v !== null);
+    return vals.reduce((a, b) => a + b, 0) / vals.length;
+  };
+  const rows = Object.keys(basketData.average_price)
+    .map(sup => ({ sup, avg: mean(basketData.average_price[sup]), share: mean(basketData.cheapest_share[sup]) }))
+    .sort((a, b) => a.avg - b.avg);
+
+  document.getElementById('basket-stats').innerHTML = rows.map((r, i) => `
+    <div class="stat-card ${i === 0 ? 'best' : i === rows.length - 1 ? 'worst' : ''}">
+      <div class="stat-label">${r.sup}</div>
+      <div class="stat-value">£${r.avg.toFixed(2)}</div>
+      <div class="stat-detail">Average basket · cheapest for ${(r.share * 100).toFixed(1)}% of baskets</div>
+    </div>
+  `).join('');
+}
+
+function renderBasketChart() {
+  const isPrice = basketView === 'price';
+  const series = isPrice ? basketData.average_price : basketData.cheapest_share;
+
+  const traces = Object.entries(series).map(([sup, values]) => {
+    const cfg = SUP_CONFIG[sup] || { color: '#999' };
+    return {
+      x: basketData.dates,
+      y: values,
+      customdata: basketData.baskets_used,
+      name: sup,
+      type: 'scatter',
+      mode: 'lines',
+      line: { color: cfg.color, width: 2 },
+      hovertemplate: isPrice
+        ? `<b>${sup}</b><br>%{x}<br>Average basket: <b>£%{y:.2f}</b><br>%{customdata:,} baskets<extra></extra>`
+        : `<b>${sup}</b><br>%{x}<br>Cheapest for <b>%{y:.1%}</b> of baskets<br>%{customdata:,} baskets<extra></extra>`
+    };
+  });
+
+  const layout = {
+    ...baseLayout,
+    yaxis: isPrice
+      ? { ...baseLayout.yaxis, title: { text: 'Average basket price (£)', font: { size: 12 } } }
+      : { ...baseLayout.yaxis, tickprefix: '', tickformat: '.0%', rangemode: 'tozero', title: { text: 'Share of baskets cheapest', font: { size: 12 } } },
+    xaxis: { ...baseLayout.xaxis, title: { text: 'Date', font: { size: 12 } } }
+  };
+
+  Plotly.react('basket-chart', traces, layout, plotConfig);
+}
+
+// ─── Supermarket Config ───────────────────────────────────────────────────────
+const SUP_CONFIG = {
+
+  "Asda":       { color: "#00a851", dash: "solid",   width: 4,  dateadd: ' 00:00'},
+  "Morrisons":  { color: "#ffd700", dash: "dot",     width: 8,  dateadd: ' 02:00'},
+  "Sainsbury's":{ color: "#7c3aed", dash: "dashdot", width: 12, dateadd: ' 04:00'},
+  "Tesco":      { color: "#e31837", dash: "dash",    width: 16, dateadd: ' 06:00'}
+
+};
+
+</script>
+</body>
+</html>

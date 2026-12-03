@@ -1,0 +1,946 @@
+[
+  {
+    "barcode": "5410146407024",
+    "title": "Actimel Strawberry Cultured Yogurt Drink 8x100g",
+    "swap_count": 5,
+    "fraction_of_changes_paired": 0.67,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-21",
+          "supermarket": "Tesco",
+          "old_price": 2.5,
+          "new_price": 3.75
+        },
+        "drop": {
+          "date": "2026-04-21",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.75,
+          "new_price": 2.5
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-07",
+          "supermarket": "Asda",
+          "old_price": 2.5,
+          "new_price": 3.42
+        },
+        "drop": {
+          "date": "2026-05-06",
+          "supermarket": "Morrisons",
+          "old_price": 3.75,
+          "new_price": 2.5
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-05-12",
+          "supermarket": "Sainsbury's",
+          "old_price": 2.5,
+          "new_price": 3.75
+        },
+        "drop": {
+          "date": "2026-05-12",
+          "supermarket": "Tesco",
+          "old_price": 3.75,
+          "new_price": 2.5
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-02",
+          "supermarket": "Tesco",
+          "old_price": 2.5,
+          "new_price": 3.75
+        },
+        "drop": {
+          "date": "2026-06-02",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.75,
+          "new_price": 2.5
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-23",
+          "supermarket": "Sainsbury's",
+          "old_price": 2.5,
+          "new_price": 3.75
+        },
+        "drop": {
+          "date": "2026-06-23",
+          "supermarket": "Tesco",
+          "old_price": 3.75,
+          "new_price": 2.5
+        },
+        "days_apart": 0
+      }
+    ]
+  },
+  {
+    "barcode": "5038862102704",
+    "title": "Innocent Pure Orange Juice Smooth 1.35L",
+    "swap_count": 5,
+    "fraction_of_changes_paired": 0.67,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-21",
+          "supermarket": "Tesco",
+          "old_price": 3.0,
+          "new_price": 4.4
+        },
+        "drop": {
+          "date": "2026-04-21",
+          "supermarket": "Sainsbury's",
+          "old_price": 4.4,
+          "new_price": 3.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-07",
+          "supermarket": "Asda",
+          "old_price": 3.47,
+          "new_price": 4.08
+        },
+        "drop": {
+          "date": "2026-05-06",
+          "supermarket": "Morrisons",
+          "old_price": 4.4,
+          "new_price": 3.0
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-05-12",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.0,
+          "new_price": 4.4
+        },
+        "drop": {
+          "date": "2026-05-12",
+          "supermarket": "Tesco",
+          "old_price": 4.4,
+          "new_price": 3.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-02",
+          "supermarket": "Tesco",
+          "old_price": 3.0,
+          "new_price": 4.4
+        },
+        "drop": {
+          "date": "2026-06-02",
+          "supermarket": "Sainsbury's",
+          "old_price": 4.4,
+          "new_price": 3.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-23",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.0,
+          "new_price": 4.4
+        },
+        "drop": {
+          "date": "2026-06-23",
+          "supermarket": "Tesco",
+          "old_price": 4.4,
+          "new_price": 3.0
+        },
+        "days_apart": 0
+      }
+    ]
+  },
+  {
+    "barcode": "5038862102506",
+    "title": "Innocent Pure Orange Juice Smooth 900ml",
+    "swap_count": 5,
+    "fraction_of_changes_paired": 0.62,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-21",
+          "supermarket": "Sainsbury's",
+          "old_price": 2.5,
+          "new_price": 3.2
+        },
+        "drop": {
+          "date": "2026-04-21",
+          "supermarket": "Tesco",
+          "old_price": 3.2,
+          "new_price": 2.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-06",
+          "supermarket": "Morrisons",
+          "old_price": 2.0,
+          "new_price": 3.2
+        },
+        "drop": {
+          "date": "2026-05-07",
+          "supermarket": "Asda",
+          "old_price": 3.18,
+          "new_price": 2.5
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-05-12",
+          "supermarket": "Tesco",
+          "old_price": 2.0,
+          "new_price": 3.2
+        },
+        "drop": {
+          "date": "2026-05-12",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.2,
+          "new_price": 2.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-02",
+          "supermarket": "Sainsbury's",
+          "old_price": 2.0,
+          "new_price": 3.2
+        },
+        "drop": {
+          "date": "2026-06-02",
+          "supermarket": "Tesco",
+          "old_price": 3.2,
+          "new_price": 2.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-23",
+          "supermarket": "Tesco",
+          "old_price": 2.0,
+          "new_price": 3.2
+        },
+        "drop": {
+          "date": "2026-06-23",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.2,
+          "new_price": 2.0
+        },
+        "days_apart": 0
+      }
+    ]
+  },
+  {
+    "barcode": "5000295006829",
+    "title": "Clover Spread Alternative to Butter 1kg",
+    "swap_count": 5,
+    "fraction_of_changes_paired": 0.5,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-21",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.3,
+          "new_price": 4.3
+        },
+        "drop": {
+          "date": "2026-04-21",
+          "supermarket": "Tesco",
+          "old_price": 4.3,
+          "new_price": 3.3
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-12",
+          "supermarket": "Tesco",
+          "old_price": 3.3,
+          "new_price": 4.3
+        },
+        "drop": {
+          "date": "2026-05-12",
+          "supermarket": "Sainsbury's",
+          "old_price": 4.3,
+          "new_price": 3.3
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-02",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.3,
+          "new_price": 4.3
+        },
+        "drop": {
+          "date": "2026-06-02",
+          "supermarket": "Tesco",
+          "old_price": 4.3,
+          "new_price": 3.3
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-23",
+          "supermarket": "Tesco",
+          "old_price": 3.3,
+          "new_price": 4.3
+        },
+        "drop": {
+          "date": "2026-06-23",
+          "supermarket": "Sainsbury's",
+          "old_price": 4.3,
+          "new_price": 3.3
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-07-03",
+          "supermarket": "Morrisons",
+          "old_price": 3.25,
+          "new_price": 4.3
+        },
+        "drop": {
+          "date": "2026-07-02",
+          "supermarket": "Asda",
+          "old_price": 3.98,
+          "new_price": 3.0
+        },
+        "days_apart": 1
+      }
+    ]
+  },
+  {
+    "barcode": "1210002010481",
+    "title": "Tropicana Smooth Orange Fruit Juice 1.5L",
+    "swap_count": 4,
+    "fraction_of_changes_paired": 0.67,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-21",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.0,
+          "new_price": 4.5
+        },
+        "drop": {
+          "date": "2026-04-21",
+          "supermarket": "Tesco",
+          "old_price": 4.5,
+          "new_price": 3.5
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-12",
+          "supermarket": "Tesco",
+          "old_price": 3.5,
+          "new_price": 4.5
+        },
+        "drop": {
+          "date": "2026-05-12",
+          "supermarket": "Sainsbury's",
+          "old_price": 4.5,
+          "new_price": 3.5
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-02",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.5,
+          "new_price": 4.5
+        },
+        "drop": {
+          "date": "2026-06-03",
+          "supermarket": "Tesco",
+          "old_price": 4.5,
+          "new_price": 3.0
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-06-23",
+          "supermarket": "Tesco",
+          "old_price": 3.0,
+          "new_price": 4.5
+        },
+        "drop": {
+          "date": "2026-06-23",
+          "supermarket": "Sainsbury's",
+          "old_price": 4.5,
+          "new_price": 3.0
+        },
+        "days_apart": 0
+      }
+    ]
+  },
+  {
+    "barcode": "5000295145009",
+    "title": "Davidstow Crackler Cornish Extra Mature Cheddar Cheese 320g",
+    "swap_count": 4,
+    "fraction_of_changes_paired": 0.62,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-21",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.5,
+          "new_price": 5.0
+        },
+        "drop": {
+          "date": "2026-04-21",
+          "supermarket": "Tesco",
+          "old_price": 5.0,
+          "new_price": 3.4
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-12",
+          "supermarket": "Tesco",
+          "old_price": 3.4,
+          "new_price": 5.0
+        },
+        "drop": {
+          "date": "2026-05-12",
+          "supermarket": "Sainsbury's",
+          "old_price": 5.0,
+          "new_price": 3.5
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-02",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.5,
+          "new_price": 5.0
+        },
+        "drop": {
+          "date": "2026-06-02",
+          "supermarket": "Tesco",
+          "old_price": 5.0,
+          "new_price": 3.4
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-23",
+          "supermarket": "Tesco",
+          "old_price": 3.4,
+          "new_price": 5.0
+        },
+        "drop": {
+          "date": "2026-06-23",
+          "supermarket": "Sainsbury's",
+          "old_price": 5.0,
+          "new_price": 3.5
+        },
+        "days_apart": 0
+      }
+    ]
+  },
+  {
+    "barcode": "5059319022437",
+    "title": "Kellogg's Crunchy Nut Chocolate Clusters Breakfast Cereal 400g",
+    "swap_count": 4,
+    "fraction_of_changes_paired": 0.57,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-07",
+          "supermarket": "Tesco",
+          "old_price": 2.85,
+          "new_price": 3.6
+        },
+        "drop": {
+          "date": "2026-04-07",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.6,
+          "new_price": 3.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-04-28",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.0,
+          "new_price": 3.6
+        },
+        "drop": {
+          "date": "2026-04-28",
+          "supermarket": "Tesco",
+          "old_price": 3.6,
+          "new_price": 2.85
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-20",
+          "supermarket": "Asda",
+          "old_price": 2.85,
+          "new_price": 3.5
+        },
+        "drop": {
+          "date": "2026-05-19",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.6,
+          "new_price": 2.85
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-06-09",
+          "supermarket": "Sainsbury's",
+          "old_price": 2.85,
+          "new_price": 3.6
+        },
+        "drop": {
+          "date": "2026-06-08",
+          "supermarket": "Tesco",
+          "old_price": 3.6,
+          "new_price": 2.85
+        },
+        "days_apart": 1
+      }
+    ]
+  },
+  {
+    "barcode": "5010357112061",
+    "title": "Yorkshire Tea Tea Bags x80",
+    "swap_count": 4,
+    "fraction_of_changes_paired": 0.57,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-07",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.3,
+          "new_price": 3.75
+        },
+        "drop": {
+          "date": "2026-04-08",
+          "supermarket": "Morrisons",
+          "old_price": 3.75,
+          "new_price": 3.25
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-04-29",
+          "supermarket": "Morrisons",
+          "old_price": 3.25,
+          "new_price": 3.75
+        },
+        "drop": {
+          "date": "2026-04-28",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.75,
+          "new_price": 3.0
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-05-19",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.0,
+          "new_price": 3.75
+        },
+        "drop": {
+          "date": "2026-05-20",
+          "supermarket": "Asda",
+          "old_price": 3.74,
+          "new_price": 3.0
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-06-08",
+          "supermarket": "Tesco",
+          "old_price": 3.0,
+          "new_price": 3.75
+        },
+        "drop": {
+          "date": "2026-06-09",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.75,
+          "new_price": 3.3
+        },
+        "days_apart": 1
+      }
+    ]
+  },
+  {
+    "barcode": "5000181028133",
+    "title": "Arla Lactofree Semi Skimmed Milk Drink 1L",
+    "swap_count": 4,
+    "fraction_of_changes_paired": 0.53,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-21",
+          "supermarket": "Sainsbury's",
+          "old_price": 1.5,
+          "new_price": 1.95
+        },
+        "drop": {
+          "date": "2026-04-21",
+          "supermarket": "Tesco",
+          "old_price": 1.95,
+          "new_price": 1.35
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-12",
+          "supermarket": "Tesco",
+          "old_price": 1.35,
+          "new_price": 1.95
+        },
+        "drop": {
+          "date": "2026-05-12",
+          "supermarket": "Sainsbury's",
+          "old_price": 1.95,
+          "new_price": 1.35
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-02",
+          "supermarket": "Sainsbury's",
+          "old_price": 1.35,
+          "new_price": 1.95
+        },
+        "drop": {
+          "date": "2026-06-02",
+          "supermarket": "Tesco",
+          "old_price": 1.95,
+          "new_price": 1.35
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-23",
+          "supermarket": "Tesco",
+          "old_price": 1.35,
+          "new_price": 1.95
+        },
+        "drop": {
+          "date": "2026-06-23",
+          "supermarket": "Sainsbury's",
+          "old_price": 1.95,
+          "new_price": 1.35
+        },
+        "days_apart": 0
+      }
+    ]
+  },
+  {
+    "barcode": "5059319022406",
+    "title": "Kellogg's Crunchy Nut Honey & Nut Clusters Breakfast Cereal 400g",
+    "swap_count": 4,
+    "fraction_of_changes_paired": 0.5,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-07",
+          "supermarket": "Tesco",
+          "old_price": 2.85,
+          "new_price": 3.6
+        },
+        "drop": {
+          "date": "2026-04-07",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.6,
+          "new_price": 3.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-04-28",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.0,
+          "new_price": 3.6
+        },
+        "drop": {
+          "date": "2026-04-28",
+          "supermarket": "Tesco",
+          "old_price": 3.6,
+          "new_price": 2.85
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-20",
+          "supermarket": "Morrisons",
+          "old_price": 2.85,
+          "new_price": 3.55
+        },
+        "drop": {
+          "date": "2026-05-19",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.6,
+          "new_price": 2.85
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-06-09",
+          "supermarket": "Sainsbury's",
+          "old_price": 2.85,
+          "new_price": 3.6
+        },
+        "drop": {
+          "date": "2026-06-08",
+          "supermarket": "Tesco",
+          "old_price": 3.6,
+          "new_price": 2.85
+        },
+        "days_apart": 1
+      }
+    ]
+  },
+  {
+    "barcode": "5410438036482",
+    "title": "Yazoo Chocolate Milk Drink 400ml",
+    "swap_count": 4,
+    "fraction_of_changes_paired": 0.47,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-21",
+          "supermarket": "Tesco",
+          "old_price": 0.8,
+          "new_price": 1.6
+        },
+        "drop": {
+          "date": "2026-04-21",
+          "supermarket": "Sainsbury's",
+          "old_price": 1.6,
+          "new_price": 0.8
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-05-12",
+          "supermarket": "Sainsbury's",
+          "old_price": 0.8,
+          "new_price": 1.6
+        },
+        "drop": {
+          "date": "2026-05-12",
+          "supermarket": "Tesco",
+          "old_price": 1.6,
+          "new_price": 0.8
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-02",
+          "supermarket": "Tesco",
+          "old_price": 0.8,
+          "new_price": 1.6
+        },
+        "drop": {
+          "date": "2026-06-02",
+          "supermarket": "Sainsbury's",
+          "old_price": 1.6,
+          "new_price": 0.8
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-23",
+          "supermarket": "Sainsbury's",
+          "old_price": 0.8,
+          "new_price": 1.6
+        },
+        "drop": {
+          "date": "2026-06-23",
+          "supermarket": "Tesco",
+          "old_price": 1.6,
+          "new_price": 0.8
+        },
+        "days_apart": 0
+      }
+    ]
+  },
+  {
+    "barcode": "8006530220576",
+    "title": "Fairy Non Bio All-in-1 Pods Laundry Detergent Washing Capsules51 Washes",
+    "swap_count": 4,
+    "fraction_of_changes_paired": 0.42,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-15",
+          "supermarket": "Asda",
+          "old_price": 9.0,
+          "new_price": 12.24
+        },
+        "drop": {
+          "date": "2026-04-15",
+          "supermarket": "Morrisons",
+          "old_price": 14.0,
+          "new_price": 11.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-04-28",
+          "supermarket": "Tesco",
+          "old_price": 11.0,
+          "new_price": 12.25
+        },
+        "drop": {
+          "date": "2026-04-28",
+          "supermarket": "Sainsbury's",
+          "old_price": 12.0,
+          "new_price": 11.0
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-10",
+          "supermarket": "Asda",
+          "old_price": 10.0,
+          "new_price": 12.24
+        },
+        "drop": {
+          "date": "2026-06-09",
+          "supermarket": "Sainsbury's",
+          "old_price": 12.0,
+          "new_price": 11.0
+        },
+        "days_apart": 1
+      },
+      {
+        "rise": {
+          "date": "2026-06-30",
+          "supermarket": "Sainsbury's",
+          "old_price": 11.0,
+          "new_price": 12.0
+        },
+        "drop": {
+          "date": "2026-07-01",
+          "supermarket": "Morrisons",
+          "old_price": 14.0,
+          "new_price": 12.25
+        },
+        "days_apart": 1
+      }
+    ]
+  },
+  {
+    "barcode": "5010102108905",
+    "title": "J2O Apple & Raspberry 4x275ml",
+    "swap_count": 4,
+    "fraction_of_changes_paired": 0.38,
+    "swaps": [
+      {
+        "rise": {
+          "date": "2026-04-27",
+          "supermarket": "Tesco",
+          "old_price": 3.5,
+          "new_price": 5.2
+        },
+        "drop": {
+          "date": "2026-04-27",
+          "supermarket": "Asda",
+          "old_price": 4.97,
+          "new_price": 3.5
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-03",
+          "supermarket": "Tesco",
+          "old_price": 2.6,
+          "new_price": 5.2
+        },
+        "drop": {
+          "date": "2026-06-03",
+          "supermarket": "Morrisons",
+          "old_price": 5.1,
+          "new_price": 3.5
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-30",
+          "supermarket": "Morrisons",
+          "old_price": 3.5,
+          "new_price": 5.1
+        },
+        "drop": {
+          "date": "2026-06-30",
+          "supermarket": "Tesco",
+          "old_price": 5.2,
+          "new_price": 3.5
+        },
+        "days_apart": 0
+      },
+      {
+        "rise": {
+          "date": "2026-06-30",
+          "supermarket": "Sainsbury's",
+          "old_price": 3.5,
+          "new_price": 5.2
+        },
+        "drop": {
+          "date": "2026-07-01",
+          "supermarket": "Morrisons",
+          "old_price": 5.1,
+          "new_price": 3.5
+        },
+        "days_apart": 1
+      }
+    ]
+  }
+]
