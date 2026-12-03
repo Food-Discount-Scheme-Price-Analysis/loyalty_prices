@@ -352,7 +352,7 @@ function renderDetailChart() {
   Object.entries(bySuper).forEach(([sup, rows]) => {
     // rows.sort((a, b) => a.date.localeCompare(b.date));
     // date is formatted in a sortable way
-    rows.sort((a, b) => a.date < b.date);
+    rows.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
 
     const cfg = SUP_CONFIG[sup] || { color: '#999', dash: 'solid' };
     const dates = rows.map(r => r.date + cfg.dateadd);
@@ -594,8 +594,8 @@ function renderBasketStats() {
     .map(sup => ({ sup, avg: mean(basketData.average_price[sup]), share: mean(basketData.cheapest_share[sup]) }))
     .sort((a, b) => a.avg - b.avg);
 
-  document.getElementById('basket-stats').innerHTML = rows.map((r, i) => `
-    <div class="stat-card ${i === 0 ? 'best' : i === rows.length - 1 ? 'worst' : ''}">
+  document.getElementById('basket-stats').innerHTML = rows.map(r => `
+    <div class="stat-card" style="border-left-color: ${(SUP_CONFIG[r.sup] || { color: '#999' }).color}">
       <div class="stat-label">${r.sup}</div>
       <div class="stat-value">£${r.avg.toFixed(2)}</div>
       <div class="stat-detail">Average basket · cheapest for ${(r.share * 100).toFixed(1)}% of baskets</div>
